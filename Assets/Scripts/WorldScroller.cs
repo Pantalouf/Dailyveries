@@ -5,7 +5,8 @@ using UnityEngine;
 
 public class WorldScroller : MonoBehaviour
 {
-    [SerializeField] private float worldSpeed = 2.0f;
+    [SerializeField] public float worldSpeed = 20.0f;
+    public float _worldSpeed => worldSpeed;
     [SerializeField] private List<Transform> segmentsList;
 
     [SerializeField] private float recycleZ = -75f;

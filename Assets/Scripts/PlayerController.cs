@@ -4,15 +4,13 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     private int currentLane;
-    [SerializeField] private float laneWidth;
-    [SerializeField] private int laneCount;
     [SerializeField] private float horizontalSpeed;
-    [SerializeField] private float laneOffset;
     private M_InputActions inputs;
     private CharacterController controller;
     private float targetXPos;
     [SerializeField] private int gravity;
     [SerializeField] private float jumpForce;
+    [SerializeField] private LaneConfig laneConfig;
     private float verticalVelocity;
 
     private void Awake()
@@ -35,7 +33,7 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         currentLane = 1;
-        targetXPos = LaneToPosition(currentLane);
+        targetXPos = laneConfig.LaneToPosition(currentLane);
     }
 
     // Update is called once per frame
@@ -59,8 +57,8 @@ public class PlayerController : MonoBehaviour
         // Calcul de l'endroit où le joueur doit aller
         if (direction != 0)
         {
-            currentLane = Mathf.Clamp(currentLane + direction, 0, laneCount - 1);
-            targetXPos = LaneToPosition(currentLane);
+            currentLane = Mathf.Clamp(currentLane + direction, 0, laneConfig._laneCount - 1);
+            targetXPos = laneConfig.LaneToPosition(currentLane);
         }
 
         // Gestion du saut
@@ -83,11 +81,5 @@ public class PlayerController : MonoBehaviour
         // Application des mouvements
         movement = new Vector3(xNewPos - currentX, verticalVelocity * Time.deltaTime, 0f);
         controller.Move(movement);
-    }
-
-    private float LaneToPosition(int lane)
-    {
-        float xPos = lane * laneWidth + (laneWidth / 2) + laneOffset;
-        return xPos;
     }
 }

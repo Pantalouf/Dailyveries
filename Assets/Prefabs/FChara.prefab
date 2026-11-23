@@ -1044,7 +1044,7 @@ GameObject:
   - component: {fileID: 4703538528817695}
   m_Layer: 0
   m_Name: FChara
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1082,7 +1082,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: 2be64f57d7d213648aa9b2e5e8e0a39b, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
@@ -1109,12 +1109,12 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 1.55
+  m_Height: 1.61
   m_Radius: 0.5
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
+  m_MinMoveDistance: 0
   m_Center: {x: 0, y: 0.8, z: 0}
 --- !u!136 &2743751099899464291
 CapsuleCollider:
@@ -1151,10 +1151,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 777198f83cc93fe42964f03227117ac7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  laneWidth: 5
-  laneCount: 4
-  horizontalSpeed: 20
-  laneOffset: 2.5
+  horizontalSpeed: 25
+  gravity: -30
+  jumpForce: 12
+  laneConfig: {fileID: 11400000, guid: d01ebbabbc254534c91e1bb78a17e522, type: 2}
 --- !u!1 &4875566640819239807
 GameObject:
   m_ObjectHideFlags: 0

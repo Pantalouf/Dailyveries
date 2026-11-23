@@ -333,6 +333,7 @@ GameObject:
   m_Component:
   - component: {fileID: 637330949}
   - component: {fileID: 637330948}
+  - component: {fileID: 637330950}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -352,7 +353,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 909e6f3f3c4e75b4699ecbb1fd54d4a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldScroller
-  worldSpeed: 35
+  worldSpeed: 2
   segmentsList:
   - {fileID: 138994542}
   - {fileID: 1242366976}
@@ -374,6 +375,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &637330950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637330947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae989502a5285724998d2e7b7842f8f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
+  carPrefab: {fileID: 985134277932423917, guid: e1221564941c89949adb480210547340, type: 3}
+  spawnDistance: 250
+  spawnInterval: 2
+  laneConfig: {fileID: 11400000, guid: d01ebbabbc254534c91e1bb78a17e522, type: 2}
 --- !u!1001 &1242366975
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -444,42 +461,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4703538528817695, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
-      propertyPath: gravity
-      value: -30
-      objectReference: {fileID: 0}
-    - target: {fileID: 4703538528817695, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
-      propertyPath: jumpForce
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 4703538528817695, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
-      propertyPath: laneOffset
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4703538528817695, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
-      propertyPath: horizontalSpeed
-      value: 25
-      objectReference: {fileID: 0}
-    - target: {fileID: 2004597018552704823, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
-      propertyPath: m_Height
-      value: 1.61
-      objectReference: {fileID: 0}
-    - target: {fileID: 2004597018552704823, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
-      propertyPath: m_SkinWidth
-      value: 0.08
-      objectReference: {fileID: 0}
-    - target: {fileID: 2004597018552704823, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
-      propertyPath: m_MinMoveDistance
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2743751099899464291, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3632136202915686236, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
-      propertyPath: m_ApplyRootMotion
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4374901350070274659, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
       propertyPath: m_Name
       value: FChara
