@@ -22,9 +22,9 @@ public class CarController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.TryGetComponent(out PlayerHealth health))
         {
-            Debug.Log("Hit");
+            health.TakeHit();
         }
     }
 }

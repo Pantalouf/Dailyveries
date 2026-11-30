@@ -1042,6 +1042,7 @@ GameObject:
   - component: {fileID: 2004597018552704823}
   - component: {fileID: 2743751099899464291}
   - component: {fileID: 4703538528817695}
+  - component: {fileID: 9106653658635390407}
   m_Layer: 0
   m_Name: FChara
   m_TagString: Player
@@ -1155,6 +1156,18 @@ MonoBehaviour:
   gravity: -30
   jumpForce: 12
   laneConfig: {fileID: 11400000, guid: d01ebbabbc254534c91e1bb78a17e522, type: 2}
+--- !u!114 &9106653658635390407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4374901350070274659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a10e3ddd6579314c874d2284fd77ef4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &4875566640819239807
 GameObject:
   m_ObjectHideFlags: 0
