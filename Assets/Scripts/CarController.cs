@@ -5,9 +5,9 @@ public class CarController : MonoBehaviour
     [SerializeField] private float carSpeed = 20.0f;
     private WorldScroller worldScroller;
 
-    void Awake()
+    public void Initialize(WorldScroller scroller)
     {
-        worldScroller = FindFirstObjectByType<WorldScroller>();
+        worldScroller = scroller;
     }
 
     // Update is called once per frame
