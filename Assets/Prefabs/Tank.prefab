@@ -126,6 +126,7 @@ GameObject:
   - component: {fileID: 1306019009500301607}
   - component: {fileID: 3876747088321965506}
   - component: {fileID: 62607313579144887}
+  - component: {fileID: -4428933661911764160}
   m_Layer: 0
   m_Name: Tank
   m_TagString: Untagged
@@ -254,6 +255,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.4149134, y: 3.8037806, z: 6.7103386}
   m_Center: {x: 0.00000011920929, y: 2.6350589, z: 0.010605693}
+--- !u!114 &-4428933661911764160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3064349512045495729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 659a8a6e7db8a684296203ef7126a230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CarController
+  carSpeed: 20
 --- !u!1 &3545744389539871868
 GameObject:
   m_ObjectHideFlags: 0

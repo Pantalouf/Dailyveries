@@ -76,6 +76,7 @@ GameObject:
   - component: {fileID: 1659984327502387541}
   - component: {fileID: 2965930851573182795}
   - component: {fileID: 5194900269465828952}
+  - component: {fileID: 2567865102663167187}
   m_Layer: 0
   m_Name: Bus
   m_TagString: Untagged
@@ -203,6 +204,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.4435291, y: 2.9917169, z: 9.444244}
   m_Center: {x: 0, y: 1.8904271, z: 0}
+--- !u!114 &2567865102663167187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3468389700033057249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 659a8a6e7db8a684296203ef7126a230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CarController
+  carSpeed: 20
 --- !u!1 &5047994068848754245
 GameObject:
   m_ObjectHideFlags: 0

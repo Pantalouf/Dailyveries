@@ -528,6 +528,7 @@ GameObject:
   - component: {fileID: 3273400282156288774}
   - component: {fileID: 5833958108451629799}
   - component: {fileID: 5715745953352903459}
+  - component: {fileID: 454312020168747554}
   m_Layer: 0
   m_Name: BlueCar
   m_TagString: Untagged
@@ -655,3 +656,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.1628075, y: 2.268413, z: 5.323662}
   m_Center: {x: 0, y: 1.4060061, z: 0}
+--- !u!114 &454312020168747554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7926672617020626056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 659a8a6e7db8a684296203ef7126a230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CarController
+  carSpeed: 20

@@ -334,8 +334,10 @@ GameObject:
   - component: {fileID: 637330949}
   - component: {fileID: 637330948}
   - component: {fileID: 637330950}
+  - component: {fileID: 637330953}
   - component: {fileID: 637330951}
   - component: {fileID: 637330952}
+  - component: {fileID: 637330954}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -389,7 +391,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae989502a5285724998d2e7b7842f8f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
-  carPrefab: {fileID: -553791657162261423, guid: e1221564941c89949adb480210547340, type: 3}
+  carPrefab: {fileID: 454312020168747554, guid: 6b423352455cd8c43b77abbebbeab2e5, type: 3}
   spawnDistance: 250
   spawnInterval: 2
   laneConfig: {fileID: 11400000, guid: d01ebbabbc254534c91e1bb78a17e522, type: 2}
@@ -418,7 +420,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 293f7ba1940f0e54bba46a85ca34f2a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrderManager
-  orderDuration: 5
+  orderDuration: 10
+--- !u!114 &637330953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637330947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f57f96e435cd21e4f90c3a482f331f5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NpcSpawner
+  npcPrefab: {fileID: 3707528441291057056, guid: 7bfe73e0b84533e4196a946cf3920649, type: 3}
+  orderManager: {fileID: 637330952}
+  roadOffset: 11.8
+  spawnDistance: 250
+  spawnInterval: 4
+--- !u!114 &637330954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637330947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a3133ce7330a6a4290edb81c77ba27b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeliverySpawner
+  deliveryCarPrefab: {fileID: -553791657162261423, guid: e1221564941c89949adb480210547340, type: 3}
+  laneConfig: {fileID: 11400000, guid: d01ebbabbc254534c91e1bb78a17e522, type: 2}
+  spawnDistance: 250
 --- !u!1 &657315097
 GameObject:
   m_ObjectHideFlags: 0

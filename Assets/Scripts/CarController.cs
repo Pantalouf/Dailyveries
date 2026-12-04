@@ -3,6 +3,7 @@ using UnityEngine;
 public class CarController : MonoBehaviour
 {
     [SerializeField] private float carSpeed = 20.0f;
+    [SerializeField] private float destroyZ = -20.0f;
     private WorldScroller worldScroller;
 
     public void Initialize(WorldScroller scroller)
@@ -14,10 +15,10 @@ public class CarController : MonoBehaviour
     void Update()
     {
         Vector3 pos = transform.position;
-        pos.z -= (worldScroller._worldSpeed +  carSpeed) * Time.deltaTime;
+        pos.z -= (worldScroller._worldSpeed + carSpeed) * Time.deltaTime;
         transform.position = pos;
 
-        if (transform.position.z < -20) Destroy(gameObject);
+        if (transform.position.z < destroyZ) Destroy(gameObject);
     }
 
     private void OnTriggerEnter(Collider other)
