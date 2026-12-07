@@ -28,6 +28,9 @@ public class NpcController : MonoBehaviour
         if (!other.CompareTag("Player")) return;
 
         used = true;
-        orderManager.AcceptOrder();
+        if (orderManager._currentState == OrderManager.OrderState.PickedUp)
+            orderManager.Deliver();
+        else
+            orderManager.AcceptOrder();
     }
 }

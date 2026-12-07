@@ -5,7 +5,6 @@ public class HealthHUD : MonoBehaviour
     [SerializeField] private LivesView livesView;
     [SerializeField] private PlayerHealth playerHealth;
 
-
     void Start()
     {
         livesView.Show(playerHealth._currentLives, playerHealth._maxLives); //Initialisation de l'affichage des vies
