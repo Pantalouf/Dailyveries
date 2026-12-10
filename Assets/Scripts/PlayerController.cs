@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpForce;
     [SerializeField] private LaneConfig laneConfig;
     private float verticalVelocity;
+    private float fixedZ;
 
     private void Awake()
     {
@@ -34,6 +35,7 @@ public class PlayerController : MonoBehaviour
     {
         currentLane = 1;
         targetXPos = laneConfig.LaneToPosition(currentLane);
+        fixedZ = transform.position.z;
     }
 
     // Update is called once per frame
@@ -78,8 +80,11 @@ public class PlayerController : MonoBehaviour
         float currentX = transform.position.x;
         xNewPos = Mathf.MoveTowards(currentX, targetXPos, horizontalSpeed * Time.deltaTime);
 
+        // Empêche le joueur de se faire repousser quand il se prend une voiture
+        float zCorrection = fixedZ - transform.position.z;
+
         // Application des mouvements
-        movement = new Vector3(xNewPos - currentX, verticalVelocity * Time.deltaTime, 0f);
+        movement = new Vector3(xNewPos - currentX, verticalVelocity * Time.deltaTime, zCorrection);
         controller.Move(movement);
     }
 }

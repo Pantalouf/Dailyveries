@@ -25,11 +25,9 @@ public class OrderManager : MonoBehaviour
     private void SetState(OrderState newState)
     {
         currentState = newState;
-        Debug.Log("Order State : " + newState);
         OnOrderStateChanged?.Invoke(newState);
     }
 
-    [ContextMenu("Test Accept")]
     public void AcceptOrder()
     {
         if (currentState != OrderState.None) return;
@@ -37,14 +35,12 @@ public class OrderManager : MonoBehaviour
         SetState(OrderState.Accepted);
     }
 
-    [ContextMenu("Test PickUp")]
     public void PickUp()
     {
         if (currentState != OrderState.Accepted) return;
         SetState(OrderState.PickedUp);
     }
 
-    [ContextMenu("Test Deliver")]
     public void Deliver()
     {
         if (currentState != OrderState.PickedUp) return;
@@ -52,7 +48,6 @@ public class OrderManager : MonoBehaviour
         SetState(OrderState.None);
     }
 
-    [ContextMenu("Test Fail")]
     public void Fail()
     {
         if (currentState != OrderState.PickedUp && currentState != OrderState.Accepted) return;

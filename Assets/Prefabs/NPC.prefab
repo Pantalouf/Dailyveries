@@ -342,7 +342,7 @@ GameObject:
   - component: {fileID: 2371864147982094562}
   - component: {fileID: 3707528441291057056}
   m_Layer: 0
-  m_Name: NPC_1
+  m_Name: NPC
   m_TagString: NPC
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

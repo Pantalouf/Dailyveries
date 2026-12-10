@@ -1040,7 +1040,6 @@ GameObject:
   - component: {fileID: 5072582812502548523}
   - component: {fileID: 3632136202915686236}
   - component: {fileID: 2004597018552704823}
-  - component: {fileID: 2743751099899464291}
   - component: {fileID: 4703538528817695}
   - component: {fileID: 9106653658635390407}
   m_Layer: 0
@@ -1117,29 +1116,6 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0
   m_Center: {x: 0, y: 0.8, z: 0}
---- !u!136 &2743751099899464291
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4374901350070274659}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 1.66703
-  m_Direction: 1
-  m_Center: {x: 0, y: 0.79842395, z: 0}
 --- !u!114 &4703538528817695
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1168,6 +1144,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a10e3ddd6579314c874d2284fd77ef4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  maxLives: 3
+  invulnDuration: 1
 --- !u!1 &4875566640819239807
 GameObject:
   m_ObjectHideFlags: 0

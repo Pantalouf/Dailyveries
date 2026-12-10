@@ -217,6 +217,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarController
   carSpeed: 20
+  destroyZ: -20
 --- !u!1 &5047994068848754245
 GameObject:
   m_ObjectHideFlags: 0
@@ -228,7 +229,6 @@ GameObject:
   - component: {fileID: 2013134579565322678}
   - component: {fileID: 6498024764907090446}
   - component: {fileID: 7361409866144788583}
-  - component: {fileID: 7169221068190274800}
   m_Layer: 0
   m_Name: Wheel_rl
   m_TagString: Untagged
@@ -308,28 +308,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &7169221068190274800
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5047994068848754245}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300006, guid: 7799a29fdee308341b16b65d8a002357, type: 3}
 --- !u!1 &5447402512490916412
 GameObject:
   m_ObjectHideFlags: 0
@@ -341,7 +319,6 @@ GameObject:
   - component: {fileID: 7207173413167162464}
   - component: {fileID: 3823786777996729284}
   - component: {fileID: 8912058927834743185}
-  - component: {fileID: 4746090658341890314}
   m_Layer: 0
   m_Name: Wheel_fr
   m_TagString: Untagged
@@ -421,28 +398,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &4746090658341890314
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5447402512490916412}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300002, guid: 7799a29fdee308341b16b65d8a002357, type: 3}
 --- !u!1 &7504760451751320574
 GameObject:
   m_ObjectHideFlags: 0
@@ -454,7 +409,6 @@ GameObject:
   - component: {fileID: 1302206358118582440}
   - component: {fileID: 6704543971913426188}
   - component: {fileID: 7070097835218903270}
-  - component: {fileID: 3237582506405490230}
   m_Layer: 0
   m_Name: Wheel_fl
   m_TagString: Untagged
@@ -534,28 +488,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &3237582506405490230
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7504760451751320574}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300004, guid: 7799a29fdee308341b16b65d8a002357, type: 3}
 --- !u!1 &7847923474135775139
 GameObject:
   m_ObjectHideFlags: 0
@@ -567,7 +499,6 @@ GameObject:
   - component: {fileID: 5055219187977649905}
   - component: {fileID: 9118978771504073853}
   - component: {fileID: 3346454769162047272}
-  - component: {fileID: 5385373098105043586}
   m_Layer: 0
   m_Name: Wheel_rr
   m_TagString: Untagged
@@ -647,25 +578,3 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &5385373098105043586
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7847923474135775139}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300008, guid: 7799a29fdee308341b16b65d8a002357, type: 3}

@@ -1090,8 +1090,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
   carPrefab: {fileID: 454312020168747554, guid: 6b423352455cd8c43b77abbebbeab2e5, type: 3}
   spawnDistance: 250
-  spawnInterval: 2
+  minSpawnInterval: 0.6
+  maxSpawnInterval: 2.5
   laneConfig: {fileID: 11400000, guid: d01ebbabbc254534c91e1bb78a17e522, type: 2}
+  distanceBetweenCars: 30
 --- !u!114 &637330952
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1117,9 +1119,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f57f96e435cd21e4f90c3a482f331f5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcSpawner
-  npcPrefab: {fileID: 3707528441291057056, guid: 7bfe73e0b84533e4196a946cf3920649, type: 3}
+  npcPrefabs:
+  - {fileID: 3707528441291057056, guid: 7bfe73e0b84533e4196a946cf3920649, type: 3}
+  - {fileID: 570373891036714992, guid: 17fec25c4d75ebb45ac1c097af7ce1a2, type: 3}
+  - {fileID: 4175647273952426893, guid: 172f05c69a8f2bb4581b3fbb82734a63, type: 3}
+  - {fileID: 15739807325573805, guid: a5aa198d975aab5429f52c931b47e46b, type: 3}
   roadOffset: 11.8
-  spawnDistance: 250
+  spawnDistance: 180
   spawnInterval: 4
 --- !u!114 &637330954
 MonoBehaviour:
@@ -1136,6 +1142,7 @@ MonoBehaviour:
   deliveryCarPrefab: {fileID: -553791657162261423, guid: e1221564941c89949adb480210547340, type: 3}
   laneConfig: {fileID: 11400000, guid: d01ebbabbc254534c91e1bb78a17e522, type: 2}
   spawnDistance: 250
+  reserveSeconds: 10
 --- !u!114 &637330955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1150,7 +1157,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeliveryNpcSpawner
   npcPrefab: {fileID: 3707528441291057056, guid: 7bfe73e0b84533e4196a946cf3920649, type: 3}
   roadOffset: 11.8
-  spawnDistance: 60
+  minSpawnDistance: 130
+  maxSpawnDistance: 80
 --- !u!114 &637330956
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1713,7 +1721,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5072582812502548523, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 10.7
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 5072582812502548523, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1742,6 +1750,10 @@ PrefabInstance:
     - target: {fileID: 5072582812502548523, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9106653658635390407, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
+      propertyPath: maxLives
+      value: 20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
