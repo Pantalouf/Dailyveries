@@ -1,10 +1,23 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class CarController : MonoBehaviour
 {
+    public static readonly List<CarController> ActivesCars = new List<CarController>();
+
     [SerializeField] private float carSpeed = 20.0f;
     [SerializeField] private float destroyZ = -20.0f;
     private WorldScroller worldScroller;
+
+    private void OnEnable()
+    {
+        ActivesCars.Add(this);
+    }
+
+    private void OnDisable()
+    {
+        ActivesCars.Remove(this);
+    }
 
     public void Initialize(WorldScroller scroller)
     {
