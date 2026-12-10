@@ -1753,7 +1753,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9106653658635390407, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
       propertyPath: maxLives
-      value: 20
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
