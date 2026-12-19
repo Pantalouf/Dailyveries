@@ -1,28 +1,36 @@
-using NUnit.Framework;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class WorldScroller : MonoBehaviour
 {
-    [SerializeField] public float worldSpeed = 20.0f;
-    public float _worldSpeed => worldSpeed;
+    [SerializeField] private float startSpeed = 20.0f;
+    [SerializeField] private float maxSpeed = 40.0f;
+    [SerializeField] private float accel = 0.15f;
+
     [SerializeField] private List<Transform> segmentsList;
 
     [SerializeField] private float recycleZ = -75f;
     [SerializeField] private float segmentLength = 75f;
 
+    private float worldSpeed;
+    public float _worldSpeed => worldSpeed;
+
+    private bool worldStopped = false;
+
     private Queue<Transform> roads;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Awake()
     {
         roads = new Queue<Transform>(segmentsList);
+        worldSpeed = startSpeed;
     }
 
-    // Update is called once per frame
     void Update()
     {
+        if (!worldStopped)
+            worldSpeed = Mathf.MoveTowards(worldSpeed, maxSpeed, accel * Time.deltaTime);
+
         foreach (Transform road in segmentsList)
         {
             Vector3 pos = road.position;
@@ -38,5 +46,17 @@ public class WorldScroller : MonoBehaviour
 
             roads.Enqueue(road);
         }
+    }
+
+    public void WorldStopped()
+    {
+        worldStopped = true;
+        worldSpeed = 0.0f;
+    }
+
+    public void ResetSpeed()
+    {
+        worldStopped = false;
+        worldSpeed = startSpeed;
     }
 }

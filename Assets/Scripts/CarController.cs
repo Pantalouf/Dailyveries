@@ -6,6 +6,7 @@ public class CarController : MonoBehaviour
     public static readonly List<CarController> ActivesCars = new List<CarController>();
 
     [SerializeField] private float carSpeed = 20.0f;
+    public float _carSpeed => carSpeed;
     [SerializeField] private float destroyZ = -20.0f;
     private WorldScroller worldScroller;
 
@@ -24,7 +25,6 @@ public class CarController : MonoBehaviour
         worldScroller = scroller;
     }
 
-    // Update is called once per frame
     void Update()
     {
         Vector3 pos = transform.position;

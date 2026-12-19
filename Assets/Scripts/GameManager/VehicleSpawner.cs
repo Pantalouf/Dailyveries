@@ -6,13 +6,13 @@ public class VehicleSpawner : MonoBehaviour
     [SerializeField] private float[] carWeights;
     private WorldScroller worldScroller;
     [SerializeField] private float spawnDistance = 250.0f;
-    [SerializeField] private float minSpawnInterval = 0.5f;
-    [SerializeField] private float maxSpawnInterval = 2.0f;
+    [SerializeField] private float minSpawnGap = 20.0f;
+    [SerializeField] private float maxSpawnGap = 80.0f;
     [SerializeField] private LaneConfig laneConfig;
     [SerializeField] private float distanceBetweenCars = 30.0f;
 
-    private float timer = 0.0f;
-    private float spawnInterval;
+    private float gapTravelled = 0.0f; //Distance parcourue par une voiture depuis le dernier spawn
+    private float nextGap; //Écart à atteindre avant le prochain spawn
     private float[] laneBlockedTime; //Indique "l'heure" jusqu'à laquelle les lanes sont occupées
 
 
@@ -20,17 +20,19 @@ public class VehicleSpawner : MonoBehaviour
     {
         worldScroller = FindFirstObjectByType<WorldScroller>();
         laneBlockedTime = new float[laneConfig._laneCount];
-        spawnInterval = Random.Range(minSpawnInterval, maxSpawnInterval);
+        nextGap = Random.Range(minSpawnGap, maxSpawnGap);
     }
 
     private void Update()
     {
-        timer += Time.deltaTime;
-        if (timer > spawnInterval)
+        float carsSpeed = worldScroller._worldSpeed + carPrefabs[0]._carSpeed;
+        gapTravelled += carsSpeed * Time.deltaTime;
+
+        if (gapTravelled > nextGap)
         {
             SpawnCar();
-            timer = 0.0f;
-            spawnInterval = Random.Range(minSpawnInterval, maxSpawnInterval);
+            gapTravelled = 0.0f;
+            nextGap = Random.Range(minSpawnGap, maxSpawnGap);
         }
     }
 

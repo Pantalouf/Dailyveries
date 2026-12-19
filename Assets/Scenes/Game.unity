@@ -1054,7 +1054,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 909e6f3f3c4e75b4699ecbb1fd54d4a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldScroller
-  worldSpeed: 20
+  startSpeed: 20
+  maxSpeed: 50
+  accel: 0.15
   segmentsList:
   - {fileID: 138994542}
   - {fileID: 1242366976}
@@ -1099,8 +1101,8 @@ MonoBehaviour:
   - 7
   - 2
   spawnDistance: 250
-  minSpawnInterval: 0.6
-  maxSpawnInterval: 2.5
+  minSpawnGap: 20
+  maxSpawnGap: 80
   laneConfig: {fileID: 11400000, guid: d01ebbabbc254534c91e1bb78a17e522, type: 2}
   distanceBetweenCars: 30
 --- !u!114 &637330952
