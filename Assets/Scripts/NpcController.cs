@@ -4,12 +4,13 @@ using UnityEngine;
 public class NpcController : MonoBehaviour
 {
     public static readonly List<NpcController> ActivesNPC = new List<NpcController>();
-    public static event System.Action<NpcController> OnOrderAccepted;
+    public static event System.Action<NpcController, bool> OnOrderAccepted;
 
     private WorldScroller worldScroller;
     private OrderManager orderManager;
     private NpcController sourcePrefab;
     private bool isClient;
+    private bool isRightSide;
 
     private bool used = false;
     public bool _used => used;
@@ -24,11 +25,12 @@ public class NpcController : MonoBehaviour
         ActivesNPC.Remove(this);
     }
 
-    public void Initialize(WorldScroller scroller, OrderManager manager, NpcController prefab, bool client = false)
+    public void Initialize(WorldScroller scroller, OrderManager manager, NpcController prefab, bool rightSide, bool client = false)
     {
         worldScroller = scroller;
         orderManager = manager;
         sourcePrefab = prefab;
+        isRightSide = rightSide;
         isClient = client;
     }
 
@@ -57,6 +59,6 @@ public class NpcController : MonoBehaviour
         bool orderAvailable = (orderManager._currentState == OrderManager.OrderState.None);
         orderManager.AcceptOrder();
         if (orderAvailable)
-            OnOrderAccepted?.Invoke(sourcePrefab);
+            OnOrderAccepted?.Invoke(sourcePrefab, isRightSide);
     }
 }

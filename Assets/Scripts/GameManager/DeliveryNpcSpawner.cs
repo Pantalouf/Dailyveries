@@ -3,14 +3,14 @@ using UnityEngine;
 public class DeliveryNpcSpawner : MonoBehaviour
 {
     [SerializeField] private NpcController npcPrefab;
-    [SerializeField] private float roadOffset = 11.8f;
     [SerializeField] private float minSpawnDistance = 130.0f;
     [SerializeField] private float maxSpawnDistance = 80.0f;
+    [SerializeField] private LaneConfig laneConfig;
 
     private WorldScroller worldScroller;
     private OrderManager orderManager;
     private NpcController clientPrefab;
-    
+    private bool isClientRightSide;
 
     void Awake()
     {
@@ -30,9 +30,10 @@ public class DeliveryNpcSpawner : MonoBehaviour
         NpcController.OnOrderAccepted -= HandleOrderAccepted;
     }
 
-    private void HandleOrderAccepted(NpcController prefab)
+    private void HandleOrderAccepted(NpcController prefab, bool rightSide)
     {
         clientPrefab = prefab;
+        isClientRightSide = rightSide;
     }
 
     private void HandleOrderState(OrderManager.OrderState orderState)
@@ -46,9 +47,10 @@ public class DeliveryNpcSpawner : MonoBehaviour
         NpcController prefab = (clientPrefab != null) ? clientPrefab : npcPrefab;
 
         float spawnDistance = Random.Range(minSpawnDistance, maxSpawnDistance);
-        float spawnXPos = 10 - roadOffset; //Ou 10 + roadOffset
+        float spawnXPos = laneConfig.GetSideX(isClientRightSide);
         Vector3 spawnPos = new Vector3(spawnXPos, 0.0f, spawnDistance);
-        NpcController npc = Instantiate(prefab, spawnPos, prefab.transform.rotation); //Ou changer la rotation si du côté droit de la route
-        npc.Initialize(worldScroller, orderManager, prefab, true);
+        Quaternion rotation = laneConfig.GetSideRotation(isClientRightSide, prefab.transform.rotation);
+        NpcController npc = Instantiate(prefab, spawnPos, rotation);
+        npc.Initialize(worldScroller, orderManager, prefab, isClientRightSide, true);
     }
 }

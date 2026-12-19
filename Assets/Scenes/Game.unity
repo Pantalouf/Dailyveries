@@ -1133,9 +1133,9 @@ MonoBehaviour:
   - {fileID: 570373891036714992, guid: 17fec25c4d75ebb45ac1c097af7ce1a2, type: 3}
   - {fileID: 4175647273952426893, guid: 172f05c69a8f2bb4581b3fbb82734a63, type: 3}
   - {fileID: 15739807325573805, guid: a5aa198d975aab5429f52c931b47e46b, type: 3}
-  roadOffset: 11.8
   spawnDistance: 180
   spawnInterval: 4
+  laneConfig: {fileID: 11400000, guid: d01ebbabbc254534c91e1bb78a17e522, type: 2}
 --- !u!114 &637330954
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1165,9 +1165,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeliveryNpcSpawner
   npcPrefab: {fileID: 3707528441291057056, guid: 7bfe73e0b84533e4196a946cf3920649, type: 3}
-  roadOffset: 11.8
   minSpawnDistance: 130
   maxSpawnDistance: 80
+  laneConfig: {fileID: 11400000, guid: d01ebbabbc254534c91e1bb78a17e522, type: 2}
 --- !u!114 &637330956
 MonoBehaviour:
   m_ObjectHideFlags: 0
