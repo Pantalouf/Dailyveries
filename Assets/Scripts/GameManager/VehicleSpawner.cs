@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class VehicleSpawner : MonoBehaviour
 {
-    [SerializeField] private CarController carPrefab;
+    [SerializeField] private CarController[] carPrefabs;
+    [SerializeField] private float[] carWeights;
     private WorldScroller worldScroller;
     [SerializeField] private float spawnDistance = 250.0f;
     [SerializeField] private float minSpawnInterval = 0.5f;
@@ -33,10 +34,30 @@ public class VehicleSpawner : MonoBehaviour
         }
     }
 
+    CarController PickCarPrefab()
+    {
+        float total = 0.0f;
+        for (int i = 0; i < carPrefabs.Length; i++)
+            total += carWeights[i];
+
+        float roll = Random.Range(0.0f, total);
+        for (int i = 0; i < carPrefabs.Length; i++)
+        {
+            if (roll < carWeights[i]) return carPrefabs[i];
+            roll -= carWeights[i];
+        }
+        return carPrefabs[carPrefabs.Length - 1];
+    }
+
     private void SpawnCar()
     {
         int spawnLane = PickFreeLane();
         if (spawnLane == -1) return;
+
+        if (carPrefabs.Length == 0 || carWeights.Length != carPrefabs.Length)
+            return;
+
+        CarController carPrefab = PickCarPrefab();
 
         float spawnXPos = laneConfig.LaneToPosition(spawnLane);
         Vector3 spawnPos = new Vector3(spawnXPos, 0.0f, spawnDistance);

@@ -1088,7 +1088,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae989502a5285724998d2e7b7842f8f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
-  carPrefab: {fileID: 454312020168747554, guid: 6b423352455cd8c43b77abbebbeab2e5, type: 3}
+  carPrefabs:
+  - {fileID: 454312020168747554, guid: 6b423352455cd8c43b77abbebbeab2e5, type: 3}
+  - {fileID: 2567865102663167187, guid: b9a1fd8a2c451254d936d8035c783eee, type: 3}
+  - {fileID: 7156729177964067916, guid: a629aad88efbc214fad3cf867aeca7f9, type: 3}
+  - {fileID: -4428933661911764160, guid: c650295bdf68e5a42b90e2135eca700f, type: 3}
+  carWeights:
+  - 73
+  - 18
+  - 7
+  - 2
   spawnDistance: 250
   minSpawnInterval: 0.6
   maxSpawnInterval: 2.5
@@ -1704,8 +1713,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 4703538528817695, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
+      propertyPath: gravity
+      value: -40
+      objectReference: {fileID: 0}
+    - target: {fileID: 4703538528817695, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
       propertyPath: jumpForce
-      value: 15
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 4374901350070274659, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
       propertyPath: m_Name
