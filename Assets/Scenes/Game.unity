@@ -1892,6 +1892,10 @@ PrefabInstance:
       value: 19
       objectReference: {fileID: 0}
     - target: {fileID: 4703538528817695, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
+      propertyPath: roofNormalThreshold
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4703538528817695, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
       propertyPath: sideNormalThreshold
       value: 0.8
       objectReference: {fileID: 0}

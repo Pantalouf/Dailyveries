@@ -16,6 +16,7 @@ public class PlayerController : MonoBehaviour
     private float fixedZ;
 
     [SerializeField] private float sideNormalThreshold = 0.8f;
+    [SerializeField] private float roofNormalThreshold = 0.7f;
     [SerializeField] private float bounceLockTime = 0.15f;
     private float bounceLockTimer;
 
@@ -95,6 +96,9 @@ public class PlayerController : MonoBehaviour
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
         if (hit.collider.GetComponentInParent<CarController>() == null) return;
+
+        //Pas de dégâts pris sur le toit des voitures
+        if (hit.normal.y >= roofNormalThreshold) return;
 
         playerHealth.TakeHit();
         
