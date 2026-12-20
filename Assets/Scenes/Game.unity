@@ -1246,14 +1246,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
   carPrefabs:
   - {fileID: 454312020168747554, guid: 6b423352455cd8c43b77abbebbeab2e5, type: 3}
-  - {fileID: 2567865102663167187, guid: b9a1fd8a2c451254d936d8035c783eee, type: 3}
   - {fileID: 7156729177964067916, guid: a629aad88efbc214fad3cf867aeca7f9, type: 3}
+  - {fileID: 2567865102663167187, guid: b9a1fd8a2c451254d936d8035c783eee, type: 3}
   - {fileID: -4428933661911764160, guid: c650295bdf68e5a42b90e2135eca700f, type: 3}
   carWeights:
-  - 73
-  - 18
-  - 7
-  - 2
+  - 65
+  - 22
+  - 12
+  - 1
   spawnDistance: 250
   minSpawnGap: 20
   maxSpawnGap: 80
@@ -1889,7 +1889,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4703538528817695, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
       propertyPath: jumpForce
-      value: 18
+      value: 19
+      objectReference: {fileID: 0}
+    - target: {fileID: 4703538528817695, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
+      propertyPath: sideNormalThreshold
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 4374901350070274659, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
       propertyPath: m_Name
@@ -1937,7 +1941,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9106653658635390407, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
       propertyPath: maxLives
-      value: 3
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

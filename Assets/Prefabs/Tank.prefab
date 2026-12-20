@@ -121,8 +121,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: -13.127631, y: 0.0000013046956, z: -48.298973}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1.2, y: 1.3, z: 1.2}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2091986768871542655}
   - {fileID: 1298838121558602116}
@@ -228,7 +228,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 3.4149134, y: 2.8283408, z: 6.5375524}
   m_Center: {x: 0.00000019868214, y: 1.4408596, z: 0.11732061}

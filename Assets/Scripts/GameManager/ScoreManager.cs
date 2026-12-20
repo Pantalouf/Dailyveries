@@ -44,7 +44,6 @@ public class ScoreManager : MonoBehaviour
         int bonus = Mathf.RoundToInt(orderManager._remainingTime * pointsPerSecondLeft);
         score += Mathf.RoundToInt((basePoints + bonus) * multiplier);
         OnScoreChanged?.Invoke(score);
-        Debug.Log("Livraison : (" + basePoints + " + " + bonus + ") x " + multiplier + " | score = " + score);
     }
 
 }

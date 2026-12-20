@@ -33,12 +33,4 @@ public class CarController : MonoBehaviour
 
         if (transform.position.z < destroyZ) Destroy(gameObject);
     }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.TryGetComponent(out PlayerHealth health))
-        {
-            health.TakeHit();
-        }
-    }
 }
