@@ -1,27 +1,36 @@
-using Unity.VisualScripting;
-using UnityEditor.Build;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    private int currentLane;
-    [SerializeField] private float horizontalSpeed;
-    private M_InputActions inputs;
-    private CharacterController controller;
-    private float targetXPos;
-    [SerializeField] private int gravity;
-    [SerializeField] private float jumpForce;
+    [Header("Références")]
     [SerializeField] private LaneConfig laneConfig;
-    private float verticalVelocity;
-    private float fixedZ;
 
+    [Header("Déplacement")]
+    [SerializeField] private float horizontalSpeed;
+    [SerializeField] private float jumpForce;
+    [SerializeField] private int gravity;
+
+    [Header("Collisions")]
     [SerializeField] private float sideNormalThreshold = 0.8f;
     [SerializeField] private float roofNormalThreshold = 0.7f;
     [SerializeField] private float bounceLockTime = 0.15f;
+
+    public float _horizontalSpeed => horizontalSpeed;
+    public float _jumpForce => jumpForce;
+    public float _gravity => gravity;
+
+    //Composants
+    private M_InputActions inputs;
+    private CharacterController controller;
+    private PlayerHealth playerHealth;
+
+    //État du joueur
+    private int currentLane;
+    private float targetXPos;
+    private float verticalVelocity;
+    private float fixedZ;
     private float bounceLockTimer;
 
-    private PlayerHealth playerHealth;
-    
     private void Awake()
     {
         inputs = new M_InputActions();
@@ -39,25 +48,23 @@ public class PlayerController : MonoBehaviour
         inputs.Disable();
     }
 
-    void Start()
+    private void Start()
     {
         currentLane = 1;
         targetXPos = laneConfig.LaneToPosition(currentLane);
         fixedZ = transform.position.z;
     }
 
-    void Update()
+    private void Update()
     {
         int direction = 0;
-        Vector3 movement = Vector3.zero;
-        float xNewPos = 0;
 
         //Inputs bloqués juste après un rebond
         if (bounceLockTimer > 0.0f)
             bounceLockTimer -= Time.deltaTime;
         else
         {
-            //Définit la lane cible lors des inputs du joueur        
+            //Définit la lane cible lors des inputs du joueur
             if (inputs.Gameplay.MoveLeft.WasPressedThisFrame())
                 direction = -1;
             if (inputs.Gameplay.MoveRight.WasPressedThisFrame())
@@ -82,13 +89,13 @@ public class PlayerController : MonoBehaviour
 
         //Déplacement du joueur
         float currentX = transform.position.x;
-        xNewPos = Mathf.MoveTowards(currentX, targetXPos, horizontalSpeed * Time.deltaTime);
+        float xNewPos = Mathf.MoveTowards(currentX, targetXPos, horizontalSpeed * Time.deltaTime);
 
         //Empêche le joueur de se faire repousser quand il se prend une voiture
         float zCorrection = fixedZ - transform.position.z;
 
         //Application des mouvements
-        movement = new Vector3(xNewPos - currentX, verticalVelocity * Time.deltaTime, zCorrection);
+        Vector3 movement = new Vector3(xNewPos - currentX, verticalVelocity * Time.deltaTime, zCorrection);
         controller.Move(movement);
     }
 
@@ -101,7 +108,7 @@ public class PlayerController : MonoBehaviour
         if (hit.normal.y >= roofNormalThreshold) return;
 
         playerHealth.TakeHit();
-        
+
         if (bounceLockTimer > 0.0f) return;
 
         if (Mathf.Abs(hit.normal.x) < sideNormalThreshold) return;
@@ -126,7 +133,7 @@ public class PlayerController : MonoBehaviour
             return laneConfig._laneCount - 1;
         }
 
-        for (int i = laneConfig._laneCount -1; i >= 0; i--)
+        for (int i = laneConfig._laneCount - 1; i >= 0; i--)
         {
             if (laneConfig.LaneToPosition(i) <= x)
                 return i;

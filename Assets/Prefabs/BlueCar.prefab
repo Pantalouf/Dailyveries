@@ -534,6 +534,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarController
   carSpeed: 20
   destroyZ: -20
+  length: 5.7
+  height: 3
+  minSpeed: 10
+  maxSpeed: 30
+  spawnWeight: 65
 --- !u!64 &5855303428452868682
 MeshCollider:
   m_ObjectHideFlags: 0

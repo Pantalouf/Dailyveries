@@ -5,19 +5,18 @@ public class DeliverySpawner : MonoBehaviour
     [SerializeField] private CarController deliveryCarPrefab;
     [SerializeField] private LaneConfig laneConfig;
     [SerializeField] private float spawnDistance = 250.0f;
-    [SerializeField] private float reserveSeconds = 10.0f;
 
     private bool waitingForSpawn;
 
     private WorldScroller worldScroller;
     private OrderManager orderManager;
-    private VehicleSpawner vehicleSpawner;
+    private TrafficGenerator trafficGenerator;
 
     private void Awake()
     {
         worldScroller = GetComponent<WorldScroller>();
         orderManager = GetComponent<OrderManager>();
-        vehicleSpawner = GetComponent<VehicleSpawner>();
+        trafficGenerator = GetComponent<TrafficGenerator>();
     }
 
     private void OnEnable()
@@ -44,7 +43,6 @@ public class DeliverySpawner : MonoBehaviour
 
         waitingForSpawn = false;
         SpawnDeliveryCar(lane);
-        vehicleSpawner.ReserveLane(lane, reserveSeconds);
     }
 
     private int PickFreeLane()
@@ -53,12 +51,10 @@ public class DeliverySpawner : MonoBehaviour
         for (int i = 0; i < laneConfig._laneCount; i++)
         {
             int candidateLane = (startLane + i) % laneConfig._laneCount;
-            float x = laneConfig.LaneToPosition(candidateLane);
 
-            if (vehicleSpawner.IsLaneClear(x, spawnDistance))
+            if (trafficGenerator.TryAddDeliveryCar(deliveryCarPrefab, candidateLane))
                 return candidateLane;
         }
-
         return -1;
     }
 
@@ -67,7 +63,7 @@ public class DeliverySpawner : MonoBehaviour
         float x = laneConfig.LaneToPosition(lane);
         Vector3 pos = new Vector3(x, 0.0f, spawnDistance);
         CarController car = Instantiate(deliveryCarPrefab, pos, deliveryCarPrefab.transform.rotation);
-        car.Initialize(worldScroller);
+        car.Initialize(worldScroller, deliveryCarPrefab._minSpeed);
 
         Package package = car.GetComponentInChildren<Package>();
         package.Initialize(orderManager);

@@ -4,6 +4,7 @@ using UnityEngine;
 public class LaneConfig : ScriptableObject
 {
     [SerializeField] private float laneWidth;
+    public float _laneWidth => laneWidth;
     [SerializeField] private int laneCount;
     public int _laneCount => laneCount;
     [SerializeField] private float laneOffset;

@@ -1181,7 +1181,6 @@ GameObject:
   m_Component:
   - component: {fileID: 637330949}
   - component: {fileID: 637330948}
-  - component: {fileID: 637330950}
   - component: {fileID: 637330953}
   - component: {fileID: 637330952}
   - component: {fileID: 637330954}
@@ -1189,6 +1188,7 @@ GameObject:
   - component: {fileID: 637330956}
   - component: {fileID: 637330957}
   - component: {fileID: 637330958}
+  - component: {fileID: 637330959}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1210,7 +1210,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorldScroller
   startSpeed: 20
   maxSpeed: 50
-  accel: 0.15
+  accel: 0.3
   segmentsList:
   - {fileID: 138994542}
   - {fileID: 1242366976}
@@ -1232,33 +1232,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &637330950
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 637330947}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae989502a5285724998d2e7b7842f8f7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
-  carPrefabs:
-  - {fileID: 454312020168747554, guid: 6b423352455cd8c43b77abbebbeab2e5, type: 3}
-  - {fileID: 7156729177964067916, guid: a629aad88efbc214fad3cf867aeca7f9, type: 3}
-  - {fileID: 2567865102663167187, guid: b9a1fd8a2c451254d936d8035c783eee, type: 3}
-  - {fileID: -4428933661911764160, guid: c650295bdf68e5a42b90e2135eca700f, type: 3}
-  carWeights:
-  - 65
-  - 22
-  - 12
-  - 1
-  spawnDistance: 250
-  minSpawnGap: 20
-  maxSpawnGap: 80
-  laneConfig: {fileID: 11400000, guid: d01ebbabbc254534c91e1bb78a17e522, type: 2}
-  distanceBetweenCars: 30
 --- !u!114 &637330952
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1307,7 +1280,6 @@ MonoBehaviour:
   deliveryCarPrefab: {fileID: -553791657162261423, guid: e1221564941c89949adb480210547340, type: 3}
   laneConfig: {fileID: 11400000, guid: d01ebbabbc254534c91e1bb78a17e522, type: 2}
   spawnDistance: 250
-  reserveSeconds: 10
 --- !u!114 &637330955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1368,6 +1340,37 @@ MonoBehaviour:
   baseMultiplier: 1
   multiplierStep: 0.5
   maxMultiplier: 3
+--- !u!114 &637330959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637330947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60d7ce9777cd8e04d91a6f6c70fcd5ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficGenerator
+  carPrefabs:
+  - {fileID: 454312020168747554, guid: 6b423352455cd8c43b77abbebbeab2e5, type: 3}
+  - {fileID: 7156729177964067916, guid: a629aad88efbc214fad3cf867aeca7f9, type: 3}
+  - {fileID: 2567865102663167187, guid: b9a1fd8a2c451254d936d8035c783eee, type: 3}
+  - {fileID: -4428933661911764160, guid: c650295bdf68e5a42b90e2135eca700f, type: 3}
+  laneConfig: {fileID: 11400000, guid: d01ebbabbc254534c91e1bb78a17e522, type: 2}
+  player: {fileID: 1600941174}
+  spawnDistance: 250
+  waveIntervalMin: 0.4
+  waveIntervalMax: 0.9
+  maxBlockedLanes: 3
+  arrivalJitter: 0.9
+  minSameLaneGap: 0.8
+  safeLanePeriod: 4
+  safeLaneMargin: 0.4
+  barrierPrefab: {fileID: 3754292095641134678, guid: 4957e95ead355ab4c98e53656d9f568e, type: 3}
+  barrierDistance: 60
+  barrierDelayMin: 3
+  barrierDelayMax: 12
 --- !u!1 &657315097
 GameObject:
   m_ObjectHideFlags: 0
@@ -1963,6 +1966,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a10e3ddd6579314c874d2284fd77ef4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &1600941174 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4703538528817695, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
+  m_PrefabInstance: {fileID: 1600941172}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 777198f83cc93fe42964f03227117ac7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!1 &1661058928
 GameObject:
   m_ObjectHideFlags: 0

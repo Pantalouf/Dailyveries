@@ -14,13 +14,11 @@ public class PlayerHealth : MonoBehaviour
     public event Action<int> OnLivesChanged;
     public event Action OnDied;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         currentLives = maxLives;
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (invulnTimer > 0)

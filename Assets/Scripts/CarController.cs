@@ -1,28 +1,29 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class CarController : MonoBehaviour
 {
-    public static readonly List<CarController> ActivesCars = new List<CarController>();
-
     [SerializeField] private float carSpeed = 20.0f;
     public float _carSpeed => carSpeed;
     [SerializeField] private float destroyZ = -20.0f;
     private WorldScroller worldScroller;
 
-    private void OnEnable()
-    {
-        ActivesCars.Add(this);
-    }
+    [SerializeField] private float length = 5.7f;
+    [SerializeField] private float height = 3.0f;
+    [SerializeField] private float minSpeed = 10.0f;
+    [SerializeField] private float maxSpeed = 30.0f;
+    [SerializeField] private float spawnWeight = 1.0f;
 
-    private void OnDisable()
-    {
-        ActivesCars.Remove(this);
-    }
+    public float _length => length;
+    public float _height => height;
+    public float _minSpeed => minSpeed;
+    public float _maxSpeed => maxSpeed;
+    public float _spawnWeight => spawnWeight;
 
-    public void Initialize(WorldScroller scroller)
+    public void Initialize(WorldScroller scroller, float speed = -1.0f)
     {
         worldScroller = scroller;
+        if (speed >= 0.0f) 
+            carSpeed = speed;
     }
 
     void Update()

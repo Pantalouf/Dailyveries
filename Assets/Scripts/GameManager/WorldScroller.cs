@@ -5,7 +5,9 @@ public class WorldScroller : MonoBehaviour
 {
     [SerializeField] private float startSpeed = 20.0f;
     [SerializeField] private float maxSpeed = 40.0f;
+    public float _maxSpeed => maxSpeed;
     [SerializeField] private float accel = 0.15f;
+    public float _accel => accel;
 
     [SerializeField] private List<Transform> segmentsList;
 
