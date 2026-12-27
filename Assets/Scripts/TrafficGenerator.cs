@@ -12,34 +12,34 @@ public class TrafficGenerator : MonoBehaviour
     [Header("Vagues de voitures")]
     //Distance à laquelle les voitures apparaissent
     [SerializeField] private float spawnDistance;
-    //Temps entre deux vagues (s)
+    //Temps entre deux vagues
     [SerializeField] private float waveIntervalMin;
     [SerializeField] private float waveIntervalMax;
     //Nombre maximum de voies occupées par une vague
     [SerializeField] private int maxBlockedLanes;
-    //Décalage aléatoire de l'arrivée des voitures d'une même vague (s)
+    //Décalage aléatoire de l'arrivée des voitures d'une même vague
     [SerializeField] private float arrivalJitter;
-    //Écart minimum entre deux voitures d'une même voie (s)
+    //Écart minimum entre deux voitures d'une même voie
     [SerializeField] private float minSameLaneGap;
 
     [Header("Voie libre")]
-    //Durée avant que la voie libre change (s)
+    //Durée avant que la voie libre change
     [SerializeField] private float safeLanePeriod;
-    //Temps pendant lequel les deux voies restent libres autour d'un changement (s)
+    //Temps pendant lequel les deux voies restent libres autour d'un changement
     [SerializeField] private float safeLaneMargin;
 
     [Header("Barrières")]
     //Distance devant le joueur à laquelle la barrière apparaît
     [SerializeField] private float barrierDistance = 60.0f;
-    //Délai au hasard entre deux barrières (s)
+    //Délai au hasard entre deux barrières
     [SerializeField] private float barrierDelayMin = 2.0f;
     [SerializeField] private float barrierDelayMax = 6.0f;
     //Vitesse du monde à partir de laquelle les barrières apparaissent
     [SerializeField] private float barrierMinWorldSpeed = 25.0f;
 
-    //Temps de génération à l'avance (s)
+    //Temps de génération à l'avance
     private const float planificationTime = 12.0f;
-    //Écart minimum entre une barrière et une voiture de la même voie (s)
+    //Écart minimum entre une barrière et une voiture de la même voie
     private const float barrierGap = 1.0f;
 
     //Voiture prévue mais pas forcément encore apparue

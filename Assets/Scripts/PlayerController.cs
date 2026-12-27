@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float horizontalSpeed;
     [SerializeField] private float jumpForce;
     [SerializeField] private int gravity;
+    [SerializeField] private float jumpCutMultiplier = 0.5f;
 
     [Header("Collisions")]
     [SerializeField] private float sideNormalThreshold = 0.8f;
@@ -84,6 +85,9 @@ public class PlayerController : MonoBehaviour
 
         if (inputs.Gameplay.Jump.WasPressedThisFrame() && controller.isGrounded)
             verticalVelocity = jumpForce;
+
+        if (inputs.Gameplay.Jump.WasReleasedThisFrame() && verticalVelocity > 0.0f)
+            verticalVelocity *= jumpCutMultiplier;
 
         verticalVelocity += gravity * Time.deltaTime;
 
