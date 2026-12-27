@@ -25,12 +25,13 @@ public class TrafficGenerator : MonoBehaviour
     [SerializeField] private float fastWaveIntervalMin = 0.3f;
     [SerializeField] private float fastWaveIntervalMax = 0.6f;
     [SerializeField] private float fastSameLaneGap = 0.5f;
+    [SerializeField] private float fastSafeLanePeriod = 3.0f;
 
     [Header("Voie libre")]
     //Durée avant que la voie libre change
     [SerializeField] private float safeLanePeriod;
     //Temps pendant lequel les deux voies restent libres autour d'un changement
-    [SerializeField] private float safeLaneMargin;
+    [SerializeField] private float safeLaneMargin;    
 
     [Header("Barrières")]
     //Distance devant le joueur à laquelle la barrière apparaît
@@ -64,7 +65,8 @@ public class TrafficGenerator : MonoBehaviour
 
     private WorldScroller worldScroller;
     private float playerRadius;
-    private float startTime;
+    //Heure de fin de chaque période
+    private readonly List<float> periodEnds = new List<float>();
     //Voitures prévues
     private readonly List<PlannedCar> plan = new List<PlannedCar>();
     //La voie libre de chaque période, dans l'ordre
@@ -76,7 +78,7 @@ public class TrafficGenerator : MonoBehaviour
     {
         worldScroller = GetComponent<WorldScroller>();
         playerRadius = player.GetComponent<CharacterController>().radius;
-        startTime = Time.time;
+        periodEnds.Add(Time.time + safeLanePeriod);
         //Le joueur commence dans la voie 1
         safeLanes.Add(1);
         nextWaveTime = Time.time;
@@ -220,7 +222,12 @@ public class TrafficGenerator : MonoBehaviour
     //Numéro de la période dans laquelle se trouve un instant
     private int PeriodAt(float time)
     {
-        return Mathf.Max(0, Mathf.FloorToInt((time - startTime) / safeLanePeriod));
+        while (time >= periodEnds[periodEnds.Count - 1])
+        {
+            float duration = Mathf.Lerp(safeLanePeriod, fastSafeLanePeriod, SpeedProgress());
+            periodEnds.Add(periodEnds[periodEnds.Count - 1] + duration);
+        }
+        return periodEnds.FindIndex(end => time < end);
     }
 
     //Voie libre d'une période, les périodes manquantes sont tirées au passage
