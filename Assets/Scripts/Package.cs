@@ -3,6 +3,7 @@ using UnityEngine;
 public class Package : MonoBehaviour
 {
     private OrderManager orderManager;
+    public static event System.Action OnPackageMissed;
 
     public void Initialize(OrderManager manager)
     {
@@ -12,8 +13,13 @@ public class Package : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (orderManager != null)
-            orderManager.OnOrderStateChanged -= HandleOrderState;
+        if (orderManager == null) return;
+
+        orderManager.OnOrderStateChanged -= HandleOrderState;
+
+        //Le joueur rate le colis
+        if (orderManager._currentState == OrderManager.OrderState.Accepted)
+            OnPackageMissed?.Invoke();
     }
 
     private void HandleOrderState(OrderManager.OrderState orderState)

@@ -40,8 +40,14 @@ public class NpcController : MonoBehaviour
         pos.z -= (worldScroller._worldSpeed) * Time.deltaTime;
         transform.position = pos;
 
-        if (transform.position.z < -20) 
+        if (transform.position.z < -20)
+        {
+            //Client raté : la livraison échoue
+            if (isClient && !used && orderManager._currentState == OrderManager.OrderState.PickedUp)
+                orderManager.Fail();
+
             Destroy(gameObject);
+        }
     }
 
     private void OnTriggerEnter(Collider other)

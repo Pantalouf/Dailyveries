@@ -22,11 +22,13 @@ public class DeliverySpawner : MonoBehaviour
     private void OnEnable()
     {
         orderManager.OnOrderStateChanged += HandleOrderState;
+        Package.OnPackageMissed += HandlePackageMissed;
     }
 
     private void OnDisable()
     {
         orderManager.OnOrderStateChanged -= HandleOrderState;
+        Package.OnPackageMissed -= HandlePackageMissed;
     }
 
     private void HandleOrderState(OrderManager.OrderState orderState)
@@ -67,5 +69,11 @@ public class DeliverySpawner : MonoBehaviour
 
         Package package = car.GetComponentInChildren<Package>();
         package.Initialize(orderManager);
+    }
+
+    //Colis raté : nouvelle voiture de livraison
+    private void HandlePackageMissed()
+    {
+        waitingForSpawn = true;
     }
 }
