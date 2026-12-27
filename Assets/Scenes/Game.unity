@@ -1209,8 +1209,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldScroller
   startSpeed: 20
-  maxSpeed: 50
-  accel: 0.3
+  maxSpeed: 65
+  accel: 2
   segmentsList:
   - {fileID: 138994542}
   - {fileID: 1242366976}
@@ -1366,6 +1366,9 @@ MonoBehaviour:
   maxBlockedLanes: 3
   arrivalJitter: 0.9
   minSameLaneGap: 0.8
+  fastWaveIntervalMin: 0.2
+  fastWaveIntervalMax: 0.4
+  fastSameLaneGap: 0.1
   safeLanePeriod: 4
   safeLaneMargin: 0.4
   barrierDistance: 60

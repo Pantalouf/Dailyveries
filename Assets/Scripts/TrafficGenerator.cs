@@ -21,6 +21,10 @@ public class TrafficGenerator : MonoBehaviour
     [SerializeField] private float arrivalJitter;
     //Écart minimum entre deux voitures d'une même voie
     [SerializeField] private float minSameLaneGap;
+    //Valeurs atteintes quand le monde est à sa vitesse maximale
+    [SerializeField] private float fastWaveIntervalMin = 0.3f;
+    [SerializeField] private float fastWaveIntervalMax = 0.6f;
+    [SerializeField] private float fastSameLaneGap = 0.5f;
 
     [Header("Voie libre")]
     //Durée avant que la voie libre change
@@ -41,6 +45,7 @@ public class TrafficGenerator : MonoBehaviour
     private const float planificationTime = 12.0f;
     //Écart minimum entre une barrière et une voiture de la même voie
     private const float barrierGap = 1.0f;
+    private float startSpeed;
 
     //Voiture prévue mais pas forcément encore apparue
     private class PlannedCar
@@ -78,13 +83,27 @@ public class TrafficGenerator : MonoBehaviour
         nextBarrierTime = Time.time + Random.Range(barrierDelayMin, barrierDelayMax);
     }
 
+    private void Start()
+    {
+        startSpeed = worldScroller._worldSpeed;
+    }
+
+    //Vaut 0 à la vitesse de départ et 1 à la vitesse maximale
+    private float SpeedProgress()
+    {
+        return Mathf.InverseLerp(startSpeed, worldScroller._maxSpeed, worldScroller._worldSpeed);
+    }
+
     private void Update()
     {
         //Prévoit les prochaines vagues
         while (nextWaveTime < Time.time + planificationTime)
         {
             PlanWave(nextWaveTime);
-            nextWaveTime += Random.Range(waveIntervalMin, waveIntervalMax);
+            float progress = SpeedProgress();
+            float min = Mathf.Lerp(waveIntervalMin, fastWaveIntervalMin, progress);
+            float max = Mathf.Lerp(waveIntervalMax, fastWaveIntervalMax, progress);
+            nextWaveTime += Random.Range(min, max);
         }
 
         //Spawn des voitures prévues et nettoyage de celles déjà passées
@@ -183,7 +202,8 @@ public class TrafficGenerator : MonoBehaviour
 
             //Empêche deux voitures de se traverser ou d'être trop collées
             if (arrivalDiff * spawnDiff <= 0.0f) return false;
-            if (Mathf.Abs(arrivalDiff) < minSameLaneGap || Mathf.Abs(spawnDiff) < minSameLaneGap) return false;
+            float gap = Mathf.Lerp(minSameLaneGap, fastSameLaneGap, SpeedProgress());
+            if (Mathf.Abs(arrivalDiff) < gap || Mathf.Abs(spawnDiff) < gap) return false;
         }
         return true;
     }
