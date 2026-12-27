@@ -1367,14 +1367,14 @@ MonoBehaviour:
   arrivalJitter: 0.9
   minSameLaneGap: 0.8
   fastWaveIntervalMin: 0.2
-  fastWaveIntervalMax: 0.4
-  fastSameLaneGap: 0.1
+  fastWaveIntervalMax: 0.5
+  fastSameLaneGap: 0.2
   safeLanePeriod: 4
   safeLaneMargin: 0.4
   barrierDistance: 60
   barrierDelayMin: 3
   barrierDelayMax: 12
-  barrierMinWorldSpeed: 25
+  barrierMinWorldSpeed: 38
 --- !u!1 &657315097
 GameObject:
   m_ObjectHideFlags: 0
@@ -1892,11 +1892,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4703538528817695, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
       propertyPath: gravity
-      value: -40
+      value: -39
+      objectReference: {fileID: 0}
+    - target: {fileID: 4703538528817695, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
+      propertyPath: diveSpeed
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4703538528817695, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
       propertyPath: jumpForce
       value: 19
+      objectReference: {fileID: 0}
+    - target: {fileID: 4703538528817695, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
+      propertyPath: minJumpTime
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 4703538528817695, guid: 389fc94f8253e6f4397b36d7d017b7bc, type: 3}
       propertyPath: jumpCutMultiplier

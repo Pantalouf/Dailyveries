@@ -9,7 +9,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float horizontalSpeed;
     [SerializeField] private float jumpForce;
     [SerializeField] private int gravity;
-    [SerializeField] private float jumpCutMultiplier = 0.5f;
+    [SerializeField] private float minJumpTime = 0.25f;
+    [SerializeField] private float diveSpeed = 15.0f;
 
     [Header("Collisions")]
     [SerializeField] private float sideNormalThreshold = 0.8f;
@@ -31,6 +32,8 @@ public class PlayerController : MonoBehaviour
     private float verticalVelocity;
     private float fixedZ;
     private float bounceLockTimer;
+    private bool isJumping;
+    private float jumpTimer;
 
     private void Awake()
     {
@@ -81,13 +84,29 @@ public class PlayerController : MonoBehaviour
 
         //Gestion du saut
         if (controller.isGrounded && verticalVelocity < 0)
+        {
             verticalVelocity = -2;
+            isJumping = false;
+        }
 
         if (inputs.Gameplay.Jump.WasPressedThisFrame() && controller.isGrounded)
+        {
             verticalVelocity = jumpForce;
+            isJumping = true;
+            jumpTimer = 0.0f;
+        }
 
-        if (inputs.Gameplay.Jump.WasReleasedThisFrame() && verticalVelocity > 0.0f)
-            verticalVelocity *= jumpCutMultiplier;
+        //Plongeon si la touche est relâchée pendant le saut
+        if (isJumping)
+        {
+            jumpTimer += Time.deltaTime;
+
+            if (!inputs.Gameplay.Jump.IsPressed() && jumpTimer >= minJumpTime)
+            {
+                verticalVelocity = Mathf.Min(verticalVelocity, -diveSpeed);
+                isJumping = false;
+            }
+        }
 
         verticalVelocity += gravity * Time.deltaTime;
 
