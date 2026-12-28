@@ -25,6 +25,7 @@ public class PlayerController : MonoBehaviour
     private M_InputActions inputs;
     private CharacterController controller;
     private PlayerHealth playerHealth;
+    private Animator animator;
 
     //État du joueur
     private int currentLane;
@@ -40,16 +41,21 @@ public class PlayerController : MonoBehaviour
         inputs = new M_InputActions();
         controller = GetComponent<CharacterController>();
         playerHealth = GetComponent<PlayerHealth>();
+        animator = GetComponent<Animator>();
     }
 
     private void OnEnable()
     {
         inputs.Enable();
+        playerHealth.OnLivesChanged += HandleLivesChanged;
+        playerHealth.OnDied += HandleDied;
     }
 
     private void OnDisable()
     {
         inputs.Disable();
+        playerHealth.OnLivesChanged -= HandleLivesChanged;
+        playerHealth.OnDied -= HandleDied;
     }
 
     private void Start()
@@ -120,6 +126,9 @@ public class PlayerController : MonoBehaviour
         //Application des mouvements
         Vector3 movement = new Vector3(xNewPos - currentX, verticalVelocity * Time.deltaTime, zCorrection);
         controller.Move(movement);
+
+        //Animation de saut
+        animator.SetBool("IsGrounded", controller.isGrounded);
     }
 
     //Appelé à chaque contact entre le CharacterController et un collider solide
@@ -162,5 +171,18 @@ public class PlayerController : MonoBehaviour
                 return i;
         }
         return 0;
+    }
+
+    //Animation de dégâts
+    private void HandleLivesChanged(int lives)
+    {
+        if (lives > 0)
+            animator.SetTrigger("Hit");
+    }
+
+    //Animation de mort
+    private void HandleDied()
+    {
+        animator.SetTrigger("Death");
     }
 }
