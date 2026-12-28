@@ -107,6 +107,6 @@ public class NpcController : MonoBehaviour
         isLeaving = true;
         animator.SetTrigger("Walk");
         transform.Rotate(0.0f, 180.0f, 0.0f);
-        Destroy(gameObject, 1.0f);
+        Destroy(gameObject, 2.0f);
     }
 }
