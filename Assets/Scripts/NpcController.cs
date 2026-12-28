@@ -12,8 +12,22 @@ public class NpcController : MonoBehaviour
     private bool isClient;
     private bool isRightSide;
 
+    //Animation de marche
+    [SerializeField] private float walkSpeed = 3.0f;
+    private Animator animator;
+    private bool isLeaving;
+
+    //Animation de montre
+    private float watchDelay = 45f;
+    private float watchTimer;
+
     private bool used = false;
     public bool _used => used;
+
+    private void Awake()
+    {
+        animator = GetComponent<Animator>();
+    }
 
     private void OnEnable()
     {
@@ -32,12 +46,31 @@ public class NpcController : MonoBehaviour
         sourcePrefab = prefab;
         isRightSide = rightSide;
         isClient = client;
+        if (isClient)
+            watchTimer = watchDelay / worldScroller._worldSpeed;
     }
 
     void Update()
     {
+        if (watchTimer > 0.0f)
+        {
+            watchTimer -= Time.deltaTime;
+
+            if (watchTimer <= 0.0f)
+            {
+                animator.SetTrigger("CheckWatch");
+            }
+        }
+
         Vector3 pos = transform.position;
         pos.z -= (worldScroller._worldSpeed) * Time.deltaTime;
+
+        if (isLeaving)
+        {
+            float side = isRightSide ? 1.0f : -1.0f;
+            pos.x += side * walkSpeed * Time.deltaTime;
+        }
+
         transform.position = pos;
 
         if (transform.position.z < -20)
@@ -66,5 +99,14 @@ public class NpcController : MonoBehaviour
         orderManager.AcceptOrder();
         if (orderAvailable)
             OnOrderAccepted?.Invoke(sourcePrefab, isRightSide);
+    }
+
+    public void Leave()
+    {
+        used = true;
+        isLeaving = true;
+        animator.SetTrigger("Walk");
+        transform.Rotate(0.0f, 180.0f, 0.0f);
+        Destroy(gameObject, 1.0f);
     }
 }

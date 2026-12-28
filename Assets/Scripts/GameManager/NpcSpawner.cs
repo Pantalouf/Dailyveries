@@ -40,7 +40,7 @@ public class NpcSpawner : MonoBehaviour
         {
             NpcController npc = NpcController.ActivesNPC[i];
             if (npc._used) continue; // NPC qui a passé la commande
-            Destroy(npc.gameObject);
+            npc.Leave();
         }
     }
 
