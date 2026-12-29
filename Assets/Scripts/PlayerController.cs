@@ -4,6 +4,7 @@ public class PlayerController : MonoBehaviour
 {
     [Header("Références")]
     [SerializeField] private LaneConfig laneConfig;
+    [SerializeField] private AudioClip jumpSound;
 
     [Header("Déplacement")]
     [SerializeField] private float horizontalSpeed;
@@ -26,6 +27,7 @@ public class PlayerController : MonoBehaviour
     private CharacterController controller;
     private PlayerHealth playerHealth;
     private Animator animator;
+    private AudioSource audioSource;
 
     //État du joueur
     private int currentLane;
@@ -42,6 +44,7 @@ public class PlayerController : MonoBehaviour
         controller = GetComponent<CharacterController>();
         playerHealth = GetComponent<PlayerHealth>();
         animator = GetComponent<Animator>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     private void OnEnable()
@@ -100,6 +103,7 @@ public class PlayerController : MonoBehaviour
             verticalVelocity = jumpForce;
             isJumping = true;
             jumpTimer = 0.0f;
+            audioSource.PlayOneShot(jumpSound);
         }
 
         //Plongeon si la touche est relâchée pendant le saut
