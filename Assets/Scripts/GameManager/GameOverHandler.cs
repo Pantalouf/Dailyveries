@@ -26,6 +26,7 @@ public class GameOverHandler : MonoBehaviour
         playerHealth.OnDied -= HandleDeath;
     }
 
+    //Écran de game over
     private void HandleDeath()
     {
         finalScoreText.text = "Score : " + scoreManager._score;
@@ -34,17 +35,20 @@ public class GameOverHandler : MonoBehaviour
         DisplayHighScores();
     }
 
+    //Bouton "Rejouer"
     public void Restart()
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
+    //Bouton "Quitter"
     public void Quit()
     {
         Application.Quit();
     }
 
+    //Affichage des meilleurs scores sauvegardés
     private void DisplayHighScores()
     {
         var scores = HighScoresSave.AddScore(scoreManager._score);

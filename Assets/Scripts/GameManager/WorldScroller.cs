@@ -9,6 +9,7 @@ public class WorldScroller : MonoBehaviour
     [SerializeField] private float accel = 0.15f;
     public float _accel => accel;
 
+    //Segment = un bloc (route, sol, murs) qui bouge ensemble
     [SerializeField] private List<Transform> segmentsList;
 
     [SerializeField] private float recycleZ = -75f;
@@ -21,7 +22,6 @@ public class WorldScroller : MonoBehaviour
 
     private Queue<Transform> roads;
 
-
     void Awake()
     {
         roads = new Queue<Transform>(segmentsList);
@@ -33,12 +33,14 @@ public class WorldScroller : MonoBehaviour
         if (!worldStopped)
             worldSpeed = Mathf.MoveTowards(worldSpeed, maxSpeed, accel * Time.deltaTime);
 
+        //Bouge les segments selon la vitesse du jeu
         foreach (Transform road in segmentsList)
         {
             Vector3 pos = road.position;
             pos.z -= worldSpeed * Time.deltaTime;
             road.position = pos;
         }
+        //Pooling des segments
         while (roads.Peek().position.z < recycleZ)
         {
             Transform road = roads.Dequeue();

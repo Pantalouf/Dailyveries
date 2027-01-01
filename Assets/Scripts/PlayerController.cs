@@ -106,7 +106,7 @@ public class PlayerController : MonoBehaviour
             audioSource.PlayOneShot(jumpSound);
         }
 
-        //Plongeon si la touche est relâchée pendant le saut
+        //Descente rapide si la touche est relâchée pendant le saut
         if (isJumping)
         {
             jumpTimer += Time.deltaTime;

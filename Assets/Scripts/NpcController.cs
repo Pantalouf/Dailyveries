@@ -52,6 +52,7 @@ public class NpcController : MonoBehaviour
 
     void Update()
     {
+        //Animation de montre sur les NPCs de livraison
         if (watchTimer > 0.0f)
         {
             watchTimer -= Time.deltaTime;
@@ -62,6 +63,7 @@ public class NpcController : MonoBehaviour
             }
         }
 
+        //Animation de départ pour les NPCs qui s'en vont
         Vector3 pos = transform.position;
         pos.z -= (worldScroller._worldSpeed) * Time.deltaTime;
 
@@ -73,9 +75,10 @@ public class NpcController : MonoBehaviour
 
         transform.position = pos;
 
+        //Destruction des objets derrière la caméra
         if (transform.position.z < -20)
         {
-            //Client raté : la livraison échoue
+            //Client raté = la livraison échoue
             if (isClient && !used && orderManager._currentState == OrderManager.OrderState.PickedUp)
                 orderManager.Fail();
 
@@ -83,24 +86,28 @@ public class NpcController : MonoBehaviour
         }
     }
 
+    //Contact entre le joueur et un NPC
     private void OnTriggerEnter(Collider other)
     {
         if (used) return;
         if (!other.CompareTag("Player")) return;
 
         used = true;
+        //Livraison de la commande
         if (isClient)
         {
             orderManager.Deliver();
             return;
         }
 
+        //Prise de la commande
         bool orderAvailable = (orderManager._currentState == OrderManager.OrderState.None);
         orderManager.AcceptOrder();
         if (orderAvailable)
             OnOrderAccepted?.Invoke(sourcePrefab, isRightSide);
     }
 
+    //Les NPCs qui sont sur la route lorsqu'une commande est acceptée s'en vont
     public void Leave()
     {
         used = true;

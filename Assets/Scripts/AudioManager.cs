@@ -54,7 +54,7 @@ public class AudioManager : MonoBehaviour
         OrderManager.OrderState state = orderManager._currentState;
         if (state != OrderManager.OrderState.Accepted && state != OrderManager.OrderState.PickedUp) return;
 
-        //Un bip à 10s, puis toutes les 5 dernières secondes
+        //Un bip à 10s du timer de livraison, puis toutes les 5 dernières secondes
         int second = Mathf.CeilToInt(orderManager._remainingTime);
         if (second == lastSecond) return;
         lastSecond = second;
@@ -63,6 +63,7 @@ public class AudioManager : MonoBehaviour
             sfxSource.PlayOneShot(timerSound, timerVolume);
     }
 
+    //SFX pour chaque étape de la commande
     private void HandleOrderState(OrderManager.OrderState state)
     {
         if (state == OrderManager.OrderState.Accepted)
@@ -75,12 +76,14 @@ public class AudioManager : MonoBehaviour
             sfxSource.PlayOneShot(failedSound, failedVolume);
     }
 
+    //SFX d'une perte de vie
     private void HandleLivesChanged(int lives)
     {
         if (lives > 0)
             sfxSource.PlayOneShot(hitSound, hitVolume);
     }
 
+    //SFX de mort
     private void HandleDied()
     {
         musicSource.Stop();

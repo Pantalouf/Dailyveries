@@ -1,5 +1,6 @@
 using UnityEngine;
 
+//Scriptable Object qui permet de récupérer les informations sur la taille de la route pour les utiliser à différents endroits
 [CreateAssetMenu(fileName = "LaneConfig", menuName = "Game/LaneConfig")]
 public class LaneConfig : ScriptableObject
 {

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class BarrierRise : MonoBehaviour
+public class BarrierAnimation : MonoBehaviour
 {
     [SerializeField] private float riseDuration = 0.3f;
     [SerializeField] private float startAngle = 90.0f;
@@ -16,6 +16,7 @@ public class BarrierRise : MonoBehaviour
         transform.rotation = flatRotation;
     }
 
+    //Animation de la barrière qui apparaît
     private void Update()
     {
         if (timer >= riseDuration) return;

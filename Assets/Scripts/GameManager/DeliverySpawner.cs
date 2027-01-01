@@ -36,6 +36,7 @@ public class DeliverySpawner : MonoBehaviour
         waitingForSpawn = (orderState == OrderManager.OrderState.Accepted);
     }
 
+    //Spawn de la voiture de livraison dans un emplacement disponible
     private void Update()
     {
         if (!waitingForSpawn) return;
@@ -47,6 +48,7 @@ public class DeliverySpawner : MonoBehaviour
         SpawnDeliveryCar(lane);
     }
 
+    //Vérifie les lanes disponibles
     private int PickFreeLane()
     {
         int startLane = Random.Range(0, laneConfig._laneCount);
@@ -60,6 +62,7 @@ public class DeliverySpawner : MonoBehaviour
         return -1;
     }
 
+    //Créé la voiture de livraison
     private void SpawnDeliveryCar(int lane)
     {
         float x = laneConfig.LaneToPosition(lane);

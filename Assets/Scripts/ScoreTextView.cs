@@ -17,6 +17,7 @@ public class ScoreTextView : ScoreView
     private float multiplierSize = 1.0f;
     private float popTimer;
 
+    //Affiche le score
     public override void Show(int score)
     {
         targetScore = score;

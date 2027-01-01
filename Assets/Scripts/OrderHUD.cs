@@ -15,6 +15,7 @@ public class OrderHUD : MonoBehaviour
         manager.OnOrderStateChanged -= HandleStateChanged;
     }
 
+    //Appelle l'affichage du timer pendant les livraisons
     private void Update()
     {
         OrderManager.OrderState state = manager._currentState;

@@ -28,6 +28,7 @@ public class NpcSpawner : MonoBehaviour
         orderManager.OnOrderStateChanged -= HandleOrderState;
     }
 
+    //Retire les autres NPCs sur la route lorsqu'une commande est acceptée
     private void HandleOrderState(OrderManager.OrderState orderState)
     {
         if (orderState != OrderManager.OrderState.Accepted) return;
@@ -39,18 +40,20 @@ public class NpcSpawner : MonoBehaviour
         for (int i = NpcController.ActivesNPC.Count -1; i >= 0; i--)
         {
             NpcController npc = NpcController.ActivesNPC[i];
-            if (npc._used) continue; // NPC qui a passé la commande
+            if (npc._used) continue; //NPC qui a passé la commande
             npc.Leave();
         }
     }
 
     void Update()
     {
+        //Pas d'apparition de NPC pendant une commande
         if (orderManager._currentState == OrderManager.OrderState.Accepted)
         {
             return;
         }
 
+        //Apparition de NPCs à intervalle régulier
         timer += Time.deltaTime;
         if (timer > spawnInterval)
         {
@@ -64,9 +67,11 @@ public class NpcSpawner : MonoBehaviour
         if (npcPrefabs.Length == 0)
             return;
 
+        //Choisit le prefab du NPC
         int index = Random.Range(0, npcPrefabs.Length);
         NpcController npcPrefab = npcPrefabs[Random.Range(0, npcPrefabs.Length)];
 
+        //Choisit le côté d'apparition
         bool rightSide = Random.value < 0.5f;
         float spawnXPos = laneConfig.GetSideX(rightSide);
         Vector3 spawnPos = new Vector3(spawnXPos, 0.0f, spawnDistance);

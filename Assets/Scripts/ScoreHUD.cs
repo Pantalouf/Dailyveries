@@ -10,9 +10,10 @@ public class ScoreHUD : MonoBehaviour
     private float comboTextTimer;
     private bool isComboTextVisible;
 
+    //Initialisation de l'affichage du score
     void Start()
     {
-        scoreView.Show(scoreManager._score); //Initialisation de l'affichage du score
+        scoreView.Show(scoreManager._score);
         scoreView.HideCombo();
         scoreView.ShowMultiplier(comboManager.CurrentMultiplier());
     }
@@ -31,11 +32,13 @@ public class ScoreHUD : MonoBehaviour
         comboManager.OnComboFailed -= ComboFailed;
     }
 
+    //Actualisation de l'affichage du score
     private void ScoreChanged(int score)
     {
-        scoreView.Show(score); //Actualisation de l'affichage du chose
+        scoreView.Show(score);
     }
 
+    //Livraison avec combo
     private void ComboApplied(float multiplier)
     {
         string message = multiplier > 1.0f ? "Livré ! x" + multiplier : "Livré !";
@@ -43,6 +46,7 @@ public class ScoreHUD : MonoBehaviour
         scoreView.ShowMultiplier(comboManager.CurrentMultiplier());
     }
 
+    //Livraison ratée, combo perdu
     private void ComboFailed(bool hadCombo)
     {
         string message = hadCombo ? "Livraison ratée. Combo perdu" : "Livraison ratée";

@@ -30,8 +30,10 @@ public class ScoreManager : MonoBehaviour
         orderManager.OnOrderStateChanged -= HandleOrderState;
     }
 
+    //Gère le score selon le résultat de la commande
     private void HandleOrderState(OrderManager.OrderState state)
     {
+        //Combo interrompu en cas d'échec
         if (state == OrderManager.OrderState.Failed)
         {
             comboManager.ComboFailed();
@@ -40,10 +42,10 @@ public class ScoreManager : MonoBehaviour
 
         if (state != OrderManager.OrderState.Delivered) return;
 
+        //Calcul du combo et du bonus de temps
         float multiplier = comboManager.ComboSuccess();
         int bonus = Mathf.RoundToInt(orderManager._remainingTime * pointsPerSecondLeft);
         score += Mathf.RoundToInt((basePoints + bonus) * multiplier);
         OnScoreChanged?.Invoke(score);
     }
-
 }

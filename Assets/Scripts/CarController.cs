@@ -7,6 +7,7 @@ public class CarController : MonoBehaviour
     [SerializeField] private float destroyZ = -20.0f;
     private WorldScroller worldScroller;
 
+    //Informations sur la taille du mesh des différentes voitures réutilisées dans le Traffic Generator pour garantir la faisabilité d'un parcours
     [SerializeField] private float length = 5.7f;
     [SerializeField] private float height = 3.0f;
     [SerializeField] private float minSpeed = 10.0f;
@@ -26,6 +27,7 @@ public class CarController : MonoBehaviour
             carSpeed = speed;
     }
 
+    //Avance la voiture en fonction de la vitesse du monde
     void Update()
     {
         Vector3 pos = transform.position;

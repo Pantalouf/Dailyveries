@@ -12,7 +12,7 @@ public class Package : MonoBehaviour
     }
 
     private void OnDestroy()
-    {
+    {        
         if (orderManager == null) return;
 
         orderManager.OnOrderStateChanged -= HandleOrderState;
@@ -28,6 +28,7 @@ public class Package : MonoBehaviour
             Destroy(gameObject);
     }
 
+    //Le joueur ramasse le colis
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;

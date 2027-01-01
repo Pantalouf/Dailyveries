@@ -13,7 +13,7 @@ public class OrderManager : MonoBehaviour
     private float orderTimer;
     public float _remainingTime => orderTimer;
 
-
+    //Timer de livraison
     private void Update()
     {
         if (currentState != OrderState.Accepted && currentState != OrderState.PickedUp) return;

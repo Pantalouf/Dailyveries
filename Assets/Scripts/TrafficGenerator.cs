@@ -271,7 +271,7 @@ public class TrafficGenerator : MonoBehaviour
     {
         //Rien si le monde est arrêté
         if (worldScroller._worldSpeed <= 0.0f) return;
-        //Rien si le jeu n'est pas assez rapide
+        //Rien avant que la vitesse minimum du monde pour que les barrières apparaissent soit atteinte
         if (worldScroller._worldSpeed < barrierMinWorldSpeed) return;
         if (Time.time < nextBarrierTime) return;
 
@@ -311,7 +311,6 @@ public class TrafficGenerator : MonoBehaviour
         float estimate = Time.time + distance / (worldScroller._worldSpeed + prefab._minSpeed);
         PlannedCar car = BuildCar(prefab, lane, estimate);
 
-        //Elle apparaît tout de suite
         float delay = car.spawnTime - Time.time;
         car.spawnTime = Time.time;
         car.arrival -= delay;

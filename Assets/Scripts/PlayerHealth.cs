@@ -19,6 +19,7 @@ public class PlayerHealth : MonoBehaviour
         currentLives = maxLives;
     }
 
+    //Invulnérabilité après s'être fait toucher une fois
     void Update()
     {
         if (invulnTimer > 0)
@@ -27,6 +28,7 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    //Perte d'une vie
     public void TakeHit()
     {
         if (invulnTimer > 0 || currentLives <= 0) return;

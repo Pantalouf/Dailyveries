@@ -30,12 +30,14 @@ public class DeliveryNpcSpawner : MonoBehaviour
         NpcController.OnOrderAccepted -= HandleOrderAccepted;
     }
 
+    //Mémorise le prefab et le côté de la route du NPC qui a accepté la commande
     private void HandleOrderAccepted(NpcController prefab, bool rightSide)
     {
         clientPrefab = prefab;
         isClientRightSide = rightSide;
     }
 
+    //Spawn à nouveau le NPC une fois le colis récupéré
     private void HandleOrderState(OrderManager.OrderState orderState)
     {
         if (orderState != OrderManager.OrderState.PickedUp) return;
